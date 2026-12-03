@@ -1,9 +1,9 @@
 package com.pluralsight;
-public class Topping{
+public class Topping {
     //Pizza has a Topping or Topping is a part of a Pizza
-    public enum Category{MEAT, CHEESE, REGULAR}
-    public enum pizzaSize {PERSONAL, MEDIUM, LARGE}
-    public enum Sauce{MARINARA, ALFREDO, PESTO, BBQ, BUFFALO, OLIVEOIL}
+     enum Category{MEAT, CHEESE, REGULAR}
+     enum pizzaSize {PERSONAL, MEDIUM, LARGE}
+     enum Sauce{MARINARA, ALFREDO, PESTO, BBQ, BUFFALO, OLIVEOIL}
     //inspo: public enum regular {ONIONS, MUSHROOMS, BELLPEPPERS, OLIVES, TOMATOES, SPINACH, BASIL, PINEAPPLE, ANCHOVIES}
     private Category category;
     private pizzaSize size;
@@ -21,9 +21,7 @@ public class Topping{
         this.sauce = sauce;
     }
 
-    public Category getCategory() {
-        return category;
-    }
+    public Category getCategory() {return category;}
 
     public pizzaSize getSize() {
         return size;
@@ -33,9 +31,13 @@ public class Topping{
         return isXtra;
     }
 
+    public Sauce getSauce() {
+        return sauce;
+    }
+
     //private ArrayList<String> mTypes = new ArrayList<>(List.of("pepperoni", "sausage", "ham", "bacon", "chicken", "meatball"));
 //This method only work at one topping at a time..
-    public double getToppingPrice(pizzaSize size) {
+    public double getToppingPrice() {
         if(category.compareTo(Category.MEAT) == 0) {
             switch (size) {
                 case PERSONAL -> toppingPrice += 1.00;//getM

@@ -1,30 +1,65 @@
 package com.pluralsight;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 public class Order {
-    public enum Size{SMALL, MEDIUM, LARGE}
+
+     enum Size{SMALL, MEDIUM, LARGE}
+     enum pizzaSize {PERSONAL, MEDIUM, LARGE}
+     enum Category {MEAT, CHEESE, REGULAR}
+     enum crustType{THIN, REGULAR, THICK, CAULIFLOWER}
+    boolean isStuffedCrust;
+    //intitalize objects
     private ArrayList<Drink> drinks = new ArrayList<>();
-    //Input the following Lists: pizza, Drink and Garlic Knot
-    //methods: isValid(), getTotalCost()
-    public void addDrink(Drink drink){
-        for (Drink d: drinks) {
-            drinks.add(d);
-        }
+    private ArrayList<GarlicKnots> garlicKnots = new ArrayList<GarlicKnots>();
+    private ArrayList<Pizza> pizza = new ArrayList<Pizza>();
+    private List<Topping> toppings = new ArrayList<Topping>();
+    //Decsion-stuff
+    //Display stuff most recently added. Implying that we want an ArrayList<Order>, where Order is the
+    //a "function" of all other abjects. This calls for a constructor
+    public Order(ArrayList<Drink> drinks, ArrayList<Pizza> pizza, ArrayList<GarlicKnots> garlicKnots){
+        this.drinks = drinks;
+        this.pizza = pizza;
+        this.garlicKnots = garlicKnots;
     }
-    public double getdrinkAmount(ArrayList<Drink> drinks){
 
-        return drinks.size();
+    //So now reviealing history should be a matter of prining out the most recently appended data member
+    //Try simple getters ig
+
+    public ArrayList<Pizza> getPizza() {
+        return pizza;
     }
-    public double getPrice(Size size){
 
-        double drinkPrice = 0;
-        switch (size) {
-            case SMALL -> drinkPrice += 2.00;
-            case MEDIUM -> drinkPrice += 2.50;
-            case LARGE -> drinkPrice += 3.00;
-            default -> throw new IllegalStateException("Invalid Size selection.");
-        }
-        return drinkPrice * getdrinkAmount(drinks);
+    public ArrayList<GarlicKnots> getGarlicKnots() {
+        return garlicKnots;
+    }
 
+    public ArrayList<Drink> getDrinks() {
+        return drinks;
+    }
+    private List<Order> entries = new ArrayList<Order>();
+
+
+    //Add and delete order object method
+    public void addEntry(boolean hasPizza, boolean hasDrink, boolean hasgarlicKnot){
+        //We use a list because in this interface, order is automatically mainatianed;
+        // also because I didn't want to cycle through key-value pairings
+      for(Order o: entries){this.entries.add(o);}}
+
+    public void Cancel(){
+        for(Order o: entries){this.entries.remove(o);}
+    }
+
+    public void Checkout(){
+        System.out.println("Checkout?");
+        System.out.println("Y/N");
+        Scanner s = new Scanner(System.in);
+         String input = s.nextLine();
+         String result;
+         switch(input){case "Y" -> result = "Here's your reciept!";
+         case "N"-> result = null;
+         default -> throw new IllegalArgumentException("Please enter 'Y' or 'N'.");}
+        System.out.println(result);
     }
 
 }

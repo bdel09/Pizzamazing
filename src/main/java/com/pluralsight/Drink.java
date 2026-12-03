@@ -3,34 +3,22 @@ package com.pluralsight;
 import java.util.ArrayList;
 
 public class Drink {
-    private enum Size{SMALL, MEDIUM, LARGE}
-    private enum Type{COKEZERO, FANTA, CANADADRY, WATER}
-    private Size size;
-    private Type dType;
+     enum Size{SMALL, MEDIUM, LARGE}
+     enum Type{COKEZERO, FANTA, CANADADRY, WATER}
+     Size size;
+     Type dType;
     private ArrayList<Drink> drinks = new ArrayList<>();
-    public Drink(Size size, Type dType){
-        this.size = size;
-        this.dType = dType;
+    public Drink(Size size, Type dType){this.size = size; this.dType = dType;}
 
-    }
+    public Type getdType() {return dType;}
 
-    public Type getdType() {
-        return dType;
-    }
+    public Size getSize() {return size;}
 
-    public ArrayList<Drink> addDrink(Drink drink){
-        for (Drink d: drinks) {
-            drinks.add(d);
-        }
-        return drinks;
-
-    }
+    public void addDrink(Drink drink){for (Drink d: drinks) {drinks.add(new Drink(getSize(), getdType()));}}
     public double getdrinkAmount(ArrayList<Drink> drinks){
-
         return drinks.size();
     }
-    public double getPrice(Order.Size size){
-
+    public double getPrice(Size size){
         double drinkPrice = 0;
         switch (size) {
             case SMALL -> drinkPrice += 2.00;

@@ -2,7 +2,7 @@ package com.pluralsight;
 
 import java.util.ArrayList;
 
-public class GarlicKnots {
+public class GarlicKnots{
     //we want to include price methods for garlic knots
     private ArrayList<GarlicKnots> garlicKnots = new ArrayList<GarlicKnots>();
 
