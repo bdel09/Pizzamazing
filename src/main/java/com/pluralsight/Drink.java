@@ -2,8 +2,13 @@ package com.pluralsight;
 
 import java.util.ArrayList;
 
-public class Drink {
-     enum Size{SMALL, MEDIUM, LARGE}
+public class Drink implements OrderItem{
+    @Override
+    public double getPrice() {
+        return 0;
+    }
+
+    enum Size{SMALL, MEDIUM, LARGE}
      enum Type{COKEZERO, FANTA, CANADADRY, WATER}
      Size size;
      Type dType;
@@ -14,7 +19,6 @@ public class Drink {
 
     public Size getSize() {return size;}
 
-    public void addDrink(Drink drink){for (Drink d: drinks) {drinks.add(new Drink(getSize(), getdType()));}}
     public double getdrinkAmount(ArrayList<Drink> drinks){
         return drinks.size();
     }
@@ -26,7 +30,7 @@ public class Drink {
             case LARGE -> drinkPrice += 3.00;
             default -> throw new IllegalStateException("Invalid Size selection.");
         }
-        return drinkPrice * getdrinkAmount(drinks);
+        return drinkPrice;
 
     }
 }

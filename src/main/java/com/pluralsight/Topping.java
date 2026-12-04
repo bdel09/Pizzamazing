@@ -8,15 +8,13 @@ public class Topping {
     private Category category;
     private pizzaSize size;
     private boolean isXtra;
-    private double toppingPrice;
     private Sauce sauce;
 
 
 
-    public Topping(Category category, pizzaSize size, double toppingPrice, boolean isXtra, Sauce sauce) {
+    public Topping(Category category, pizzaSize size,boolean isXtra, Sauce sauce) {
         this.category = category;
         this.size = size;
-        this.toppingPrice = toppingPrice;
         this.isXtra = isXtra;
         this.sauce = sauce;
     }
@@ -38,6 +36,7 @@ public class Topping {
     //private ArrayList<String> mTypes = new ArrayList<>(List.of("pepperoni", "sausage", "ham", "bacon", "chicken", "meatball"));
 //This method only work at one topping at a time..
     public double getToppingPrice() {
+        double toppingPrice = 0.0;
         if(category.compareTo(Category.MEAT) == 0) {
             switch (size) {
                 case PERSONAL -> toppingPrice += 1.00;//getM
